@@ -17,8 +17,10 @@ SITE = "https://douniaelabbassi-dounia.github.io/oxycare-v9/"
 DESCRIPTOR = "Senior Concierge & Family Logistics, Rabat"
 PHONE_DISPLAY, PHONE_TEL = "06 77 44 78 44", "+212677447844"
 WA_DISPLAY = "+212 677-447844"
-EMAIL = "oxygeneexcellenceassistance@gmail.com"          # à remplacer par l'adresse professionnelle
-FACEBOOK = "https://www.facebook.com/OxygeneExcellenceAssistance"
+EMAIL = "contact.oxycare@gmail.com"
+FACEBOOK = "https://www.facebook.com/people/OxyCare/61593705745015/"
+INSTAGRAM = "https://www.instagram.com/oxycare03/"
+TIKTOK = "https://www.tiktok.com/@oxycare3"
 TODAY = date.today().isoformat()
 
 TBC = '<span class="tbc">à confirmer</span>'
@@ -108,7 +110,7 @@ def footer():
       <a href="mailto:{EMAIL}" class="break">{EMAIL}</a>
       <span>Zone : Rabat (basés à Agdal)</span>
       <span>Horaires : {TBC}</span>
-      <a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a>
+      <span class="footer__social"><a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a> · <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a> · <a href="{TIKTOK}" target="_blank" rel="noopener">TikTok</a></span>
     </div>
   </div>
   <div class="wrap footer__bottom">
@@ -141,7 +143,7 @@ def jsonld():
                 "telephone": PHONE_TEL,
                 "email": EMAIL,
                 "areaServed": {"@type": "City", "name": "Rabat"},
-                "sameAs": [FACEBOOK],
+                "sameAs": [FACEBOOK, INSTAGRAM, TIKTOK],
             },
             {"@type": "WebSite", "@id": SITE + "#site", "name": "OxyCare", "url": SITE, "inLanguage": "fr", "publisher": {"@id": SITE + "#organisation"}},
         ],
@@ -280,6 +282,7 @@ def contact_section(title="Parlons de votre situation", intro="Le plus simple : 
         <div><dt>WhatsApp</dt><dd><a data-wa>{WA_DISPLAY}</a></dd></div>
         <div><dt>Téléphone</dt><dd><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></dd></div>
         <div><dt>E-mail</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
+        <div><dt>Réseaux</dt><dd><a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a> · <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a> · <a href="{TIKTOK}" target="_blank" rel="noopener">TikTok</a></dd></div>
         <div><dt>Zone</dt><dd>Rabat, basés à Agdal. Déplacement à domicile.</dd></div>
         <div><dt>Horaires</dt><dd>{TBC}</dd></div>
         <div><dt>Premier retour</dt><dd>Sous 2 heures pendant les horaires d’ouverture {TBC}</dd></div>
@@ -811,7 +814,7 @@ body = f"""<section class="hero hero--page">
   <div class="wrap">
     <div class="section__head"><p class="kicker">Zones d’intervention</p><h2>Basés à Agdal, au service de Rabat</h2></div>
     {ZONES}
-    <div class="card" style="margin-top:22px"><h3>Un nouveau nom</h3><p>Vous nous connaissiez sous le nom Oxygène Excellence Assistance. Nous devenons OxyCare, avec la même équipe et les mêmes services. Notre page Facebook et notre numéro WhatsApp restent les mêmes.</p></div>
+    <div class="card" style="margin-top:22px"><h3>Un nouveau nom</h3><p>Vous nous connaissiez sous le nom Oxygène Excellence Assistance. Nous devenons OxyCare, avec la même équipe et les mêmes services. Notre numéro WhatsApp reste le même. Retrouvez-nous sur <a class=\"link\" href=\"{FACEBOOK}\" target=\"_blank\" rel=\"noopener\">Facebook</a>, <a class=\"link\" href=\"{INSTAGRAM}\" target=\"_blank\" rel=\"noopener\">Instagram</a> et <a class=\"link\" href=\"{TIKTOK}\" target=\"_blank\" rel=\"noopener\">TikTok</a>.</p></div>
   </div>
 </section>
 {cta("Faisons connaissance", "Une question sur notre équipe ou notre façon de travailler ?", msg)}"""

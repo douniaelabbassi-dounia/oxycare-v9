@@ -4,8 +4,7 @@ const CONFIG = {
   whatsapp: "212677447844", // format international, sans + ni zéro initial
   // Formulaire indépendant de WhatsApp : les demandes arrivent par e-mail.
   // Lors du premier envoi, FormSubmit envoie un e-mail d'activation à cette adresse : il faut cliquer sur le lien.
-  // À remplacer par l'adresse professionnelle (ex. contact@oxycare.ma) dès qu'elle existe.
-  formEndpoint: "https://formsubmit.co/ajax/oxygeneexcellenceassistance@gmail.com",
+  formEndpoint: "https://formsubmit.co/ajax/contact.oxycare@gmail.com",
 };
 
 const $ = (s, el = document) => el.querySelector(s);
